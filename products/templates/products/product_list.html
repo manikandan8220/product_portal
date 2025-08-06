@@ -1,0 +1,39 @@
+{% extends "products/base.html" %}
+
+{% block content %}
+
+<form method="get">
+    {{ form.as_p }}
+    <button type="submit">Search</button>
+</form>
+
+<p><strong>Total Products Found:</strong> {{ total_results }}</p>
+
+{% for product in page_obj %}
+    <div style="border:1px solid #ddd; padding:10px; margin-bottom:10px;">
+        <strong>{{ product.name }}</strong><br>
+        Brand: {{ product.brand }}<br>
+        Price: ₹{{ product.price }}<br>
+        {% if product.is_available %}
+            <span style="color:green;">Available</span>
+        {% else %}
+            <span style="color:red;">Unavailable</span>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>No products found.</p>
+{% endfor %}
+
+<div>
+    {% if page_obj.has_previous %}
+        <a href="?{{ query_params }}&page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?{{ query_params }}&page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+
+{% endblock %}
